@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeAlpha - Random Quote Generator</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      background: #f1f5f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 16px;
+    }
+    .quote-card {
+      width: 100%;
+      max-width: 500px;
+      background: #ffffff;
+      padding: 36px 28px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      background: #eff6ff;
+      color: #2563eb;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+    .quote-text {
+      font-size: 1.35rem;
+      line-height: 1.6;
+      color: #0f172a;
+      font-weight: 500;
+      margin: 0 0 16px;
+      min-height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .quote-author {
+      font-size: 1rem;
+      color: #64748b;
+      font-weight: 600;
+      margin-bottom: 28px;
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+    button {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-primary {
+      background: #2563eb;
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background: #1d4ed8;
+    }
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+  </style>
+</head>
+<body>
+  <div class="quote-card">
+    <div class="badge">Daily Inspiration</div>
+    <p class="quote-text" id="quoteText">"Loading quote..."</p>
+    <div class="quote-author" id="quoteAuthor">— Author</div>
+
+    <div class="actions">
+      <button class="btn-secondary" id="copyBtn" onclick="copyQuote()">Copy Quote</button>
+      <button class="btn-primary" onclick="generateNewQuote()">New Quote</button>
+    </div>
+  </div>
+
+  <script>
+    const quotes = [
+      { text: "The only way to do great work is to love what you do.", author: "Steve Jobs" },
+      { text: "Simplicity is the soul of efficiency.", author: "Austin Freeman" },
+      { text: "First, solve the problem. Then, write the code.", author: "John Johnson" },
+      { text: "It always seems impossible until it's done.", author: "Nelson Mandela" },
+      { text: "Make it work, make it right, make it fast.", author: "Kent Beck" },
+      { text: "Success is not final, failure is not fatal: it is the courage to continue that counts.", author: "Winston Churchill" },
+      { text: "In the middle of difficulty lies opportunity.", author: "Albert Einstein" },
+      { text: "Code is like humor. When you have to explain it, it’s bad.", author: "Cory House" },
+      { text: "Believe you can and you're halfway there.", author: "Theodore Roosevelt" },
+      { text: "Talk is cheap. Show me the code.", author: "Linus Torvalds" }
+    ];
+
+    let currentIndex = -1;
+
+    function generateNewQuote() {
+      let randomIndex;
+      do {
+        randomIndex = Math.floor(Math.random() * quotes.length);
+      } while (randomIndex === currentIndex && quotes.length > 1);
+
+      currentIndex = randomIndex;
+      const selected = quotes[currentIndex];
+
+      document.getElementById("quoteText").textContent = `"${selected.text}"`;
+      document.getElementById("quoteAuthor").textContent = `— ${selected.author}`;
+      document.getElementById("copyBtn").textContent = "Copy Quote";
+    }
+
+    function copyQuote() {
+      const text = document.getElementById("quoteText").textContent;
+      const author = document.getElementById("quoteAuthor").textContent;
+      navigator.clipboard.writeText(`${text} ${author}`);
+      document.getElementById("copyBtn").textContent = "Copied!";
+    }
+
+    // Display a random quote immediately when the app opens
+    window.onload = generateNewQuote;
+  </script>
+</body>
+</html>
+
